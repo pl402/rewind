@@ -65,7 +65,8 @@ jobs:
             VERSION=dev
           fi
           export OUTPUT="rewind-${VERSION}-x86_64.AppImage"
-          linuxdeploy --appdir AppDir \
+          # The download keeps its release name; there is no plain `linuxdeploy` binary.
+          "$RUNNER_TEMP/linuxdeploy-x86_64.AppImage" --appdir AppDir \
             --executable AppDir/usr/bin/rewind \
             --desktop-file AppDir/usr/share/applications/rewind.desktop \
             --icon-file AppDir/usr/share/icons/hicolor/scalable/apps/rewind.svg \
