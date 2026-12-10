@@ -42,6 +42,14 @@ jobs:
           # Installing with DESTDIR lays out usr/bin, usr/share/applications and
           # the icon exactly as a package would, which is the tree linuxdeploy expects.
           DESTDIR="$PWD/AppDir" cmake --install build
+          # linuxdeploy's qt plugin only bundles the platform plugin the host
+          # session would use (xcb here); add offscreen so the AppImage also
+          # starts headless. linuxdeploy keeps files already in the AppDir.
+          offscreen="$(find /usr/lib -name 'libqoffscreen.so' -print -quit 2>/dev/null || true)"
+          if [[ -n "$offscreen" ]]; then
+            mkdir -p AppDir/usr/plugins/platforms
+            cp "$offscreen" AppDir/usr/plugins/platforms/
+          fi
 
       - name: Fetch linuxdeploy
         run: |
