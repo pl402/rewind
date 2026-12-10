@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Rewind
+Name[es]=Rewind
+Name[da]=Rewind
+Name[ar]=Rewind
+Comment=Time Machine snapshot explorer for Restic backups
+Comment[es]=Explorador de snapshots estilo Time Machine para respaldos Restic
+Comment[da]=Time Machine-snapshot-stifinder til Restic-sikkerhedskopier
+Comment[ar]=مستكشف لقطات بنمط آلة الزمن لنسخ Restic الاحتياطية
+Exec=rewind
+Icon=rewind
+Terminal=false
+Categories=System;Utility;Archiving;
+StartupNotify=true

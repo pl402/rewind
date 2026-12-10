@@ -1,0 +1,39 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+        <file alias="FlatInput.qml">FlatInput.qml</file>
+        <file alias="AccentButton.qml">AccentButton.qml</file>
+        <file alias="TimelineRail.qml">TimelineRail.qml</file>
+        <file alias="PreviewDrawer.qml">PreviewDrawer.qml</file>
+        <file alias="SearchDialog.qml">SearchDialog.qml</file>
+        <file alias="DiffDialog.qml">DiffDialog.qml</file>
+        <file alias="CleanupDialog.qml">CleanupDialog.qml</file>
+        <file alias="RemoteRestoreDialog.qml">RemoteRestoreDialog.qml</file>
+        <file alias="ReposDialog.qml">ReposDialog.qml</file>
+        <file alias="PasswordDialog.qml">PasswordDialog.qml</file>
+        <file alias="ShortcutsOverlay.qml">ShortcutsOverlay.qml</file>
+        <file alias="rewind.svg">../share/rewind.svg</file>
+        <file alias="icons/refresh.svg">icons/refresh.svg</file>
+        <file alias="icons/database.svg">icons/database.svg</file>
+        <file alias="icons/search.svg">icons/search.svg</file>
+        <file alias="icons/diff.svg">icons/diff.svg</file>
+        <file alias="icons/cleanup.svg">icons/cleanup.svg</file>
+        <file alias="icons/download.svg">icons/download.svg</file>
+        <file alias="icons/upload.svg">icons/upload.svg</file>
+        <file alias="icons/external.svg">icons/external.svg</file>
+        <file alias="icons/history.svg">icons/history.svg</file>
+        <file alias="icons/unlock.svg">icons/unlock.svg</file>
+        <file alias="icons/save.svg">icons/save.svg</file>
+        <file alias="icons/plus.svg">icons/plus.svg</file>
+        <file alias="icons/trash.svg">icons/trash.svg</file>
+        <file alias="icons/close.svg">icons/close.svg</file>
+        <file alias="icons/arrow-up.svg">icons/arrow-up.svg</file>
+        <file alias="icons/help.svg">icons/help.svg</file>
+        <file alias="icons/folder.svg">icons/folder.svg</file>
+        <file alias="icons/file.svg">icons/file.svg</file>
+        <file alias="i18n/en.json">i18n/en.json</file>
+        <file alias="i18n/es.json">i18n/es.json</file>
+        <file alias="i18n/da.json">i18n/da.json</file>
+        <file alias="i18n/ar.json">i18n/ar.json</file>
+    </qresource>
+</RCC>

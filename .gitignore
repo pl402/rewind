@@ -1,0 +1,12 @@
+/build/
+.env
+.env.*
+*.key
+*.pem
+*.pass
+credentials*
+id_rsa*
+id_ed25519*
+repos.json
+*.swp
+.DS_Store
