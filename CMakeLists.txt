@@ -55,13 +55,13 @@ set(CPACK_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}-${CM
 set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Elias Portugal")
 set(CPACK_DEBIAN_PACKAGE_SECTION "utils")
 set(CPACK_DEBIAN_FILE_NAME "DEB-DEFAULT")
-set(CPACK_DEBIAN_PACKAGE_DEPENDS "libqt6core6t64 | libqt6core6, libqt6gui6t64 | libqt6gui6, libqt6qml6, libqt6quick6, libqt6quickcontrols2-6, libqt6network6t64 | libqt6network6, libqt6dbus6t64 | libqt6dbus6, libqt6concurrent6t64 | libqt6concurrent6, restic, rsync, openssh-client, xdg-desktop-portal")
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "libqt6core6t64 | libqt6core6, libqt6gui6t64 | libqt6gui6, libqt6qml6, libqt6quick6, libqt6quickcontrols2-6, libqt6network6t64 | libqt6network6, libqt6dbus6t64 | libqt6dbus6, libqt6concurrent6t64 | libqt6concurrent6, libqt6svg6t64 | libqt6svg6, restic, rsync, openssh-client, xdg-desktop-portal")
 
 # RPM. Automatic requirement scanning would pull sonames from the build
 # machine, so the dependencies are listed explicitly and the scanner is off.
 set(CPACK_RPM_PACKAGE_LICENSE "MIT")
 set(CPACK_RPM_FILE_NAME "RPM-DEFAULT")
 set(CPACK_RPM_PACKAGE_AUTOREQ "OFF")
-set(CPACK_RPM_PACKAGE_REQUIRES "qt6-qtbase >= 6.0, qt6-qtdeclarative >= 6.0, restic, rsync, openssh-clients, xdg-desktop-portal")
+set(CPACK_RPM_PACKAGE_REQUIRES "qt6-qtbase >= 6.0, qt6-qtdeclarative >= 6.0, qt6-qtsvg >= 6.0, restic, rsync, openssh-clients, xdg-desktop-portal")
 
 include(CPack)

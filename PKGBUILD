@@ -11,7 +11,8 @@ pkgdesc="Time Machine-style explorer for Restic backups"
 arch=('x86_64')
 url="https://github.com/pl402/rewind"
 license=('MIT')
-depends=('qt6-base' 'qt6-declarative' 'restic' 'rsync' 'openssh' 'xdg-desktop-portal')
+# qt6-svg provides the SVG image plugin the icon set is rendered with.
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'restic' 'rsync' 'openssh' 'xdg-desktop-portal')
 makedepends=('cmake' 'git')
 # dbus-run-session is only needed by the optional check() below.
 checkdepends=('qt6-base' 'dbus')
