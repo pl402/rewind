@@ -10,3 +10,8 @@ id_ed25519*
 repos.json
 *.swp
 .DS_Store
+*.pkg.tar.*
+AppDir/
+*.AppImage
+*.deb
+*.rpm

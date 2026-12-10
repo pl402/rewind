@@ -39,6 +39,39 @@ translated into English, Spanish, Arabic and Danish.
   policies with a live progress bar, stale-lock recovery before cleanup, and
   an optional low-impact throttling mode for production servers.
 
+## Installation
+
+All four methods install the same files: the `rewind` binary, the desktop entry and the icon. Packages and AppImages are published on the [Releases](https://github.com/pl402/rewind/releases) page.
+
+**Script (any distro)** — detects your distribution, installs the matching package, and falls back to the AppImage elsewhere:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/pl402/rewind/main/install.sh | bash
+```
+
+Set `REWIND_VERSION=v0.1.0` to pin a release, and run `bash install.sh --uninstall` to remove it.
+
+**Arch / Omarchy** — the [`PKGBUILD`](PKGBUILD) at the repository root builds the package with makepkg:
+
+```sh
+git clone https://github.com/pl402/rewind.git && cd rewind && makepkg -si
+```
+
+On Omarchy the package is published through `omarchy-pkgs`: copy the PKGBUILD to `omarchy-pkgs/pkgbuilds/rewind/PKGBUILD`.
+
+**AppImage (any distro)** — download `rewind-<tag>-x86_64.AppImage` from Releases, make it executable and run it:
+
+```sh
+chmod +x rewind-*-x86_64.AppImage && ./rewind-*-x86_64.AppImage
+```
+
+**DEB / RPM** — download the package from Releases and install it with your package manager:
+
+```sh
+sudo apt install ./rewind_*.deb     # Debian, Ubuntu
+sudo dnf install ./rewind-*.rpm     # Fedora, RHEL
+```
+
 ## Requirements
 
 - CMake ≥ 3.21 and a C++17 compiler
@@ -137,6 +170,39 @@ traducido al inglés, español, árabe y danés.
   forget`/`prune` con barra de progreso en vivo, recuperación de locks
   obsoletos antes de limpiar y un modo opcional de throttling de bajo impacto
   para servidores en producción.
+
+### Instalación
+
+Los cuatro métodos instalan los mismos archivos: el binario `rewind`, la entrada de escritorio y el icono. Los paquetes y AppImages se publican en la página de [Releases](https://github.com/pl402/rewind/releases).
+
+**Script (cualquier distro)** — detecta tu distribución, instala el paquete correspondiente y, en otros casos, recurre al AppImage:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/pl402/rewind/main/install.sh | bash
+```
+
+Define `REWIND_VERSION=v0.1.0` para fijar una versión, y ejecuta `bash install.sh --uninstall` para desinstalar.
+
+**Arch / Omarchy** — el [`PKGBUILD`](PKGBUILD) de la raíz del repositorio compila el paquete con makepkg:
+
+```sh
+git clone https://github.com/pl402/rewind.git && cd rewind && makepkg -si
+```
+
+En Omarchy el paquete se publica a través de `omarchy-pkgs`: copia el PKGBUILD a `omarchy-pkgs/pkgbuilds/rewind/PKGBUILD`.
+
+**AppImage (cualquier distro)** — descarga `rewind-<tag>-x86_64.AppImage` desde Releases, hazlo ejecutable y ábrelo:
+
+```sh
+chmod +x rewind-*-x86_64.AppImage && ./rewind-*-x86_64.AppImage
+```
+
+**DEB / RPM** — descarga el paquete desde Releases e instálalo con tu gestor de paquetes:
+
+```sh
+sudo apt install ./rewind_*.deb     # Debian, Ubuntu
+sudo dnf install ./rewind-*.rpm     # Fedora, RHEL
+```
 
 ### Requisitos
 

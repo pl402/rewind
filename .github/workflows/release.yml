@@ -1,0 +1,153 @@
+# Packages rewind as an AppImage, a .deb and a .rpm.
+#
+# A pushed tag (v*) builds all three and publishes them as a GitHub release.
+# workflow_dispatch only builds the artifacts, so packaging can be checked
+# without publishing anything.
+
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  appimage:
+    runs-on: ubuntu-24.04
+    env:
+      # linuxdeploy is an AppImage itself and needs FUSE to start, which hosted
+      # runners do not expose. Extracting it to a temp dir avoids that.
+      APPIMAGE_EXTRACT_AND_RUN: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake g++ \
+            qt6-base-dev qt6-base-dev-tools qt6-declarative-dev qt6-tools-dev \
+            libgl1-mesa-dev patchelf file desktop-file-utils
+
+      - name: Build (Release)
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+          cmake --build build --parallel
+
+      - name: Stage AppDir
+        run: |
+          # Installing with DESTDIR lays out usr/bin, usr/share/applications and
+          # the icon exactly as a package would, which is the tree linuxdeploy expects.
+          DESTDIR="$PWD/AppDir" cmake --install build
+
+      - name: Fetch linuxdeploy
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/linuxdeploy-x86_64.AppImage" \
+            https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+          curl -fsSL -o "$RUNNER_TEMP/linuxdeploy-plugin-qt-x86_64.AppImage" \
+            https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          chmod +x "$RUNNER_TEMP"/linuxdeploy*.AppImage
+          # linuxdeploy looks for the qt plugin next to itself or on PATH.
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Build AppImage
+        env:
+          # The qt plugin asks qmake which Qt installation to bundle.
+          QMAKE: /usr/lib/qt6/bin/qmake6
+          QML_SOURCES_PATHS: src
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            VERSION="$GITHUB_REF_NAME"
+          else
+            VERSION=dev
+          fi
+          export OUTPUT="rewind-${VERSION}-x86_64.AppImage"
+          linuxdeploy --appdir AppDir \
+            --executable AppDir/usr/bin/rewind \
+            --desktop-file AppDir/usr/share/applications/rewind.desktop \
+            --icon-file AppDir/usr/share/icons/hicolor/scalable/apps/rewind.svg \
+            --plugin qt \
+            --output appimage
+
+      - name: Smoke test
+        run: |
+          # Extraction proves the image is valid and contains the binary without
+          # needing a display, which a GUI launch on a headless runner would not.
+          timeout 5 ./rewind-*.AppImage --appimage-extract >/dev/null
+          test -x squashfs-root/usr/bin/rewind
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rewind-appimage
+          path: rewind-*.AppImage
+          if-no-files-found: error
+
+  deb:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake g++ dpkg-dev \
+            qt6-base-dev qt6-declarative-dev qt6-tools-dev libgl1-mesa-dev
+
+      - name: Build and package
+        run: |
+          # CMAKE_INSTALL_PREFIX=/usr so the .deb installs to system paths,
+          # not the /usr/local default.
+          cmake -S . -B build-cpack -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+          cmake --build build-cpack --parallel
+          cd build-cpack && cpack -G DEB
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rewind-deb
+          path: build-cpack/*.deb
+          if-no-files-found: error
+
+  rpm:
+    runs-on: ubuntu-24.04
+    container: fedora:latest
+    steps:
+      # Install before checkout: actions/checkout needs git inside the container,
+      # and the stock Fedora image does not ship it.
+      - name: Install build dependencies
+        run: |
+          dnf install -y git cmake gcc-c++ qt6-qtbase-devel qt6-qtdeclarative-devel mesa-libGL-devel patchelf rpm-build
+
+      - uses: actions/checkout@v4
+
+      - name: Build and package
+        run: |
+          cmake -S . -B build-cpack -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+          cmake --build build-cpack --parallel
+          cd build-cpack && cpack -G RPM
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rewind-rpm
+          path: build-cpack/*.rpm
+          if-no-files-found: error
+
+  release:
+    needs: [appimage, deb, rpm]
+    # Builds from branches or manual runs on a branch stop here; only tags publish.
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rewind-*
+          path: dist
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

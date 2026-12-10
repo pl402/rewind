@@ -38,3 +38,30 @@ install(TARGETS rewind RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES share/rewind.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES share/rewind.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/rewind)
+
+# Distribution packages. The generator is not fixed here: CI selects it with
+# `cpack -G DEB` or `cpack -G RPM`. Each format needs its own dependency list
+# because the package names differ between distros.
+set(CPACK_PACKAGE_NAME "rewind")
+set(CPACK_PACKAGE_VENDOR "Elias Portugal")
+set(CPACK_PACKAGE_VERSION "0.1.0")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Time Machine-style explorer for Restic backups")
+set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE")
+# Spelled out so the artifact name is visible here; it is CPack's standard form.
+set(CPACK_PACKAGE_FILE_NAME "${CPACK_PACKAGE_NAME}-${CPACK_PACKAGE_VERSION}-${CMAKE_SYSTEM_NAME}-${CMAKE_SYSTEM_PROCESSOR}")
+
+# DEB. The "a | b" alternatives cover Ubuntu 24.04+, where Qt libraries carry
+# the t64 suffix, and older releases where they do not.
+set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Elias Portugal")
+set(CPACK_DEBIAN_PACKAGE_SECTION "utils")
+set(CPACK_DEBIAN_FILE_NAME "DEB-DEFAULT")
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "libqt6core6t64 | libqt6core6, libqt6gui6t64 | libqt6gui6, libqt6qml6, libqt6quick6, libqt6quickcontrols2-6, libqt6network6t64 | libqt6network6, libqt6dbus6t64 | libqt6dbus6, libqt6concurrent6t64 | libqt6concurrent6, restic, rsync, openssh-client, xdg-desktop-portal")
+
+# RPM. Automatic requirement scanning would pull sonames from the build
+# machine, so the dependencies are listed explicitly and the scanner is off.
+set(CPACK_RPM_PACKAGE_LICENSE "MIT")
+set(CPACK_RPM_FILE_NAME "RPM-DEFAULT")
+set(CPACK_RPM_PACKAGE_AUTOREQ "OFF")
+set(CPACK_RPM_PACKAGE_REQUIRES "qt6-qtbase >= 6.0, qt6-qtdeclarative >= 6.0, restic, rsync, openssh-clients, xdg-desktop-portal")
+
+include(CPack)
